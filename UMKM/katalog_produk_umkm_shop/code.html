@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Marketplace - UMKM Shop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#00164e",
+                    "surface-container-low": "#f3f4f6",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#d8e2ff",
+                    "tertiary": "#00311f",
+                    "surface-variant": "#e1e2e4",
+                    "on-secondary-fixed": "#001a42",
+                    "on-primary-container": "#90a8ff",
+                    "on-secondary-container": "#fefcff",
+                    "primary": "#00236f",
+                    "on-tertiary-container": "#27c38a",
+                    "secondary-container": "#2170e4",
+                    "surface": "#f8f9fb",
+                    "surface-dim": "#d9dadc",
+                    "surface-container-highest": "#e1e2e4",
+                    "inverse-primary": "#b6c4ff",
+                    "tertiary-container": "#004a31",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#e7e8ea",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "tertiary-fixed": "#6ffbbe",
+                    "primary-container": "#1e3a8a",
+                    "on-surface": "#191c1e",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#f0f1f3",
+                    "surface-container": "#edeef0",
+                    "outline": "#757682",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "secondary": "#0058be",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c5c5d3",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "background": "#f8f9fb",
+                    "on-background": "#191c1e",
+                    "surface-tint": "#4059aa",
+                    "inverse-surface": "#2e3132",
+                    "primary-fixed": "#dce1ff",
+                    "on-tertiary-fixed": "#002113",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f8f9fb",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#264191",
+                    "on-surface-variant": "#444651"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "sm": "8px",
+                    "2xl": "48px",
+                    "xs": "4px",
+                    "3xl": "64px",
+                    "gutter": "20px",
+                    "lg": "24px",
+                    "margin-desktop": "32px",
+                    "container-max": "1280px",
+                    "base": "4px",
+                    "xl": "32px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-sm": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e1e2e4;
+            border-radius: 10px;
+        }
+        .cart-panel-open {
+            transform: translateX(0) !important;
+        }
+        .alert-active {
+            transform: translateY(0) !important;
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop max-w-container-max mx-auto bg-surface-container-lowest dark:bg-inverse-surface shadow-md backdrop-blur-md bg-opacity-90 h-16">
+<div class="flex items-center gap-xl">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-on-primary-container">UMKM Shop</span>
+<nav class="hidden md:flex gap-lg">
+<a class="text-primary dark:text-secondary-fixed-dim font-bold border-b-2 border-primary pb-1 font-label-md text-label-md transition-colors duration-200" href="#">Marketplace</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-secondary-container transition-colors duration-200" href="#">Local Artisans</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:text-secondary-container transition-colors duration-200" href="#">Flash Sale</a>
+</nav>
+</div>
+<div class="flex-1 max-w-xl px-xl hidden lg:block">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full focus:ring-2 focus:ring-primary-container text-body-sm" placeholder="Search handcrafted products..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="relative p-2 text-on-surface-variant hover:text-primary transition-colors" onclick="toggleCart()">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute top-0 right-0 bg-primary text-on-primary text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden" id="cart-badge">0</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<button class="text-label-md text-primary font-bold hover:text-secondary-container">Sign In</button>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg text-label-md font-bold hover:bg-primary-container transition-all scale-95 active:scale-90">Open Shop</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="mt-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full mb-2xl">
+<!-- Search & Filter Bar (Mobile View) -->
+<div class="lg:hidden mb-lg">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl text-body-sm shadow-sm" placeholder="Search products..." type="text"/>
+</div>
+</div>
+<!-- Catalog Header -->
+<div class="flex flex-col md:flex-row justify-between items-baseline mb-xl gap-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Discover Local Craft</h1>
+<p class="text-on-surface-variant font-body-md">Authentic products from verified local artisans across the region.</p>
+</div>
+<div class="flex gap-sm overflow-x-auto pb-2 w-full md:w-auto">
+<span class="px-md py-xs bg-secondary-container text-on-secondary-container rounded-full text-label-sm font-label-md whitespace-nowrap cursor-pointer">All Products</span>
+<span class="px-md py-xs bg-surface-container-highest text-on-surface-variant rounded-full text-label-sm font-label-md whitespace-nowrap cursor-pointer hover:bg-surface-variant">Textiles</span>
+<span class="px-md py-xs bg-surface-container-highest text-on-surface-variant rounded-full text-label-sm font-label-md whitespace-nowrap cursor-pointer hover:bg-surface-variant">Ceramics</span>
+<span class="px-md py-xs bg-surface-container-highest text-on-surface-variant rounded-full text-label-sm font-label-md whitespace-nowrap cursor-pointer hover:bg-surface-variant">Woodwork</span>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-md" id="product-grid">
+<!-- Product Card 1 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-transparent hover:border-outline-variant">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A close-up shot of a handcrafted ceramic vase with intricate geometric patterns, sitting on a rustic wooden table. The lighting is soft and natural, coming from a nearby window, highlighting the texture of the clay. The background is a minimalist, light-mode interior with soft cream walls, creating a serene and professional atmosphere for a high-end local marketplace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgi1hPNz7Kht5lVChfgRigla49fXtfB6kcUEL_QwGNumIoVsJSoxXDusj9-VCp46dBOjVgmaGdiFKgiqVtil4_B0XkHtIxxJd-9It6ZSKhqz5pMpJSQV_sIAxeMj98E-mcfZUHzsdj9Aci3rF8OFk-np51G7-R7KaFI2QMCO5HN1hqP23IeyHbbbVhzzsRSUuSWYR0SnScHcesyzSiX2QKOrr_TVFvBFtLoefwsbiGhhRnNoq0eOUg"/>
+<span class="absolute top-2 left-2 bg-secondary-container/90 text-on-secondary-container px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Top Rated</span>
+</div>
+<div class="p-md">
+<h3 class="font-headline-sm text-label-md text-on-surface line-clamp-1 mb-1">Hand-Painted Ceramic Vase</h3>
+<div class="flex items-center gap-1 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="text-body-sm text-[12px]">Yogyakarta</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-primary font-bold text-headline-sm">$45.00</span>
+<button class="bg-primary text-on-primary p-2 rounded-lg hover:bg-primary-container transition-all active:scale-90" onclick="addToCart('Hand-Painted Ceramic Vase', 45.00, 'IMG_1')">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-transparent hover:border-outline-variant">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A premium hand-woven silk scarf featuring traditional batik motifs in deep indigo and cream. The fabric is draped elegantly over a white marble surface under bright, clean studio lighting. The aesthetic is modern corporate, emphasizing the craftsmanship and luxury of the local SME product. High clarity and high-key brightness dominate the scene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqGnzkCQoWrYTDKOPTxi4WrBI_jAV61npqiK2-0q3h-1d9YLxl7nFQVoGNmU5KvKjcAW0ebHjuB162PtUITchaCarApp5lGY6PzTKOrfzW_6hSqaGYJfPDMjFeJnD58JYD0jNxTxlmxDvzxf4DlWcSjatIzrF7WYSowPIOxZ0mf-asShGUbCjfTAoNVZ_25-zhY7rE6N_WjQVGUAz2LhbDUQLzFwsb2s10MC4Gu0zfs5xw8_t6OTvL"/>
+</div>
+<div class="p-md">
+<h3 class="font-headline-sm text-label-md text-on-surface line-clamp-1 mb-1">Silk Indigo Batik Scarf</h3>
+<div class="flex items-center gap-1 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="text-body-sm text-[12px]">Solo, Central Java</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-primary font-bold text-headline-sm">$89.00</span>
+<button class="bg-primary text-on-primary p-2 rounded-lg hover:bg-primary-container transition-all active:scale-90" onclick="addToCart('Silk Indigo Batik Scarf', 89.00, 'IMG_2')">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-transparent hover:border-outline-variant">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A set of minimalist teak wood kitchen utensils including spoons and spatulas, laid out neatly on a clean white linen cloth. The warm wood tones contrast beautifully against the neutral bright background. Soft ambient shadows provide depth, creating a tactile and reliable feel for an e-commerce platform focusing on high-quality household goods." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbwgb28zgUzVHEB4HLvEdlk5T8uHWrNX5yI3SSyM4uBXA2uUPLb7qlhBCc8afyfIp5_O3j50fddxZKKJ94thje5sHvmfOXJK0RXbBk-a4dNtNoi-yIY-ajCfvTHKhLR2ItJvYN_3e7jYJrK6-bjs_gOg3pd6q1lX_JXqCI9xmXrKcy1usvroKHlCuHpUhapclqpPbM7s7QGgrR08ze65bW_uqWAc2APlrp_qvMy8VWvV3VIgQLV7YH"/>
+<span class="absolute top-2 left-2 bg-tertiary-container text-on-tertiary-container px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Eco-Friendly</span>
+</div>
+<div class="p-md">
+<h3 class="font-headline-sm text-label-md text-on-surface line-clamp-1 mb-1">Teak Wood Kitchen Set</h3>
+<div class="flex items-center gap-1 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="text-body-sm text-[12px]">Bali</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-primary font-bold text-headline-sm">$32.50</span>
+<button class="bg-primary text-on-primary p-2 rounded-lg hover:bg-primary-container transition-all active:scale-90" onclick="addToCart('Teak Wood Kitchen Set', 32.50, 'IMG_3')">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-transparent hover:border-outline-variant">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A rustic hand-woven rattan handbag with leather straps, hanging on a minimalist white wall. The scene is bright and airy with soft directional light that enhances the woven texture of the rattan. The overall vibe is summery, professional, and sophisticated, targeting customers who value authentic craftsmanship in a modern retail context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUEIhyy7R8vgnEv8j5ybDDag5k1DesuO-x-dvAF6lUvuZoNbslVsAmYwJj5zh05Skzrt1o7ynNA94DQym7Ow-cXSjQHp4feVxlrxTRkOx-dpTn3Z974FQptBY6_UJimTpCrJHnAOPflUzlzxIc1jNxHdNzi1Wh0oCs1qyqLm2tpXvgx9AU9taby-tVRxZK2ceteEFfkzpOsXAbADk1paM6zm9UH74VdghnAr620_Vdp3mRy0y108gk"/>
+</div>
+<div class="p-md">
+<h3 class="font-headline-sm text-label-md text-on-surface line-clamp-1 mb-1">Artisan Rattan Handbag</h3>
+<div class="flex items-center gap-1 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="text-body-sm text-[12px]">Lombok</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-primary font-bold text-headline-sm">$58.00</span>
+<button class="bg-primary text-on-primary p-2 rounded-lg hover:bg-primary-container transition-all active:scale-90" onclick="addToCart('Artisan Rattan Handbag', 58.00, 'IMG_4')">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-transparent hover:border-outline-variant">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A collection of small artisanal leather wallets in various earthy tones like tan, dark brown, and olive. They are stacked neatly on a sleek glass shelf with a blurred high-end boutique background. Professional studio lighting highlights the fine stitching and premium quality of the leather, embodying a trustworthy SME marketplace aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArj6ctCBbInHBEiHO9mBl46431U8SBtokUiTMWWqPijAE3aX6bEy5oDpKls1lbgmWpHvzihw7pyEhPFd1tfL-oIy_uAMLVmFFApihGLncojObZ3v51BKUk_jccti4_OYjFFQsZnC9lYaom6KIWzmzeB2486P2WPk2JiQqHPsChSvXL76_S4Uw5JxL8J1BWh5PY_f-bx2VpXTjB3Gw8TXxTgl0iEPYrN47uAKpsMnXry6gujZ-jRy0w"/>
+</div>
+<div class="p-md">
+<h3 class="font-headline-sm text-label-md text-on-surface line-clamp-1 mb-1">Genuine Leather Wallet</h3>
+<div class="flex items-center gap-1 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="text-body-sm text-[12px]">Garut, West Java</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-primary font-bold text-headline-sm">$24.00</span>
+<button class="bg-primary text-on-primary p-2 rounded-lg hover:bg-primary-container transition-all active:scale-90" onclick="addToCart('Genuine Leather Wallet', 24.00, 'IMG_5')">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-transparent hover:border-outline-variant">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A detailed view of a copper-beaten bowl with a shimmering metallic finish, placed on a dark slate surface to emphasize its glow. The lighting is focused and dramatic yet clean, showcasing the traditional metalworking skills. The environment is high-clarity and sophisticated, reflecting the reliability and excellence of local artisans." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbzrjaxAvDStf96GoWapPyaXlh9Dq91z5lz7XCGYi0saNr5iCkZ30YYw7LxNRlUSl3T7ToR836ifllWBx5RC6T5_-S9xxkHhsupPg2xdTFsmSnCfmQzMvTwT_hDalQTbYxT8iulvE628SAMd9d15UrDrHETVrru47UWsIl4TxZ_vN9NjZfWxYS3NQIEFw7Kht7zi0t0NNnbBJz455_iRivQZWIvh4wz2Qyr0kX1JxV27gx-9HAL8MS"/>
+</div>
+<div class="p-md">
+<h3 class="font-headline-sm text-label-md text-on-surface line-clamp-1 mb-1">Hand-Hammered Copper Bowl</h3>
+<div class="flex items-center gap-1 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="text-body-sm text-[12px]">Boyolali</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-primary font-bold text-headline-sm">$65.00</span>
+<button class="bg-primary text-on-primary p-2 rounded-lg hover:bg-primary-container transition-all active:scale-90" onclick="addToCart('Hand-Hammered Copper Bowl', 65.00, 'IMG_6')">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- More grid placeholders to fill row -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 border border-transparent hover:border-outline-variant">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Elegant silver filigree jewelry set against a soft velvet background. Bright, high-key lighting brings out the shine of the intricate silver threads. The setting is clean and minimalist, highlighting the exquisite detail of the local craftsmanship for a premium market experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRUd0Vk6_k3avD3EJIGWIejJR99nc9rJGOvewFLnD9XlWmdJUJuebzhIbnpFmX7FrXOuX7y5w91blOal8LeyxE4XQaFZIqqYBAzVTwK8Ad7JTcOKdQ4J-uoMxZHpmB3Ur3P4UNleOKFNahSvn9-GKyRhY6idf7oIgea9Xjp7cMOdattOYi8EEqd8QRvovI9XjOBvaNy3rY4Bv9H4rZ8SwSrFXHy24e6jfJVKPGW6f6u7ixwIGoQG1W"/>
+</div>
+<div class="p-md">
+<h3 class="font-headline-sm text-label-md text-on-surface line-clamp-1 mb-1">Traditional Silver Earrings</h3>
+<div class="flex items-center gap-1 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="text-body-sm text-[12px]">Kotagede</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-primary font-bold text-headline-sm">$42.00</span>
+<button class="bg-primary text-on-primary p-2 rounded-lg hover:bg-primary-container transition-all active:scale-90" onclick="addToCart('Traditional Silver Earrings', 42.00, 'IMG_7')">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Side Cart Panel -->
+<div class="fixed top-0 right-0 h-screen w-full md:w-[400px] bg-surface-container-lowest shadow-2xl z-[60] transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col" id="cart-panel">
+<div class="p-lg flex items-center justify-between border-b border-outline-variant">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined">shopping_bag</span> Your Cart
+            </h2>
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors" onclick="toggleCart()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-lg flex flex-col gap-lg custom-scrollbar" id="cart-items-container">
+<!-- Empty State -->
+<div class="flex flex-col items-center justify-center h-full text-on-surface-variant text-center" id="empty-cart-msg">
+<span class="material-symbols-outlined text-6xl mb-md opacity-20">shopping_cart_off</span>
+<p class="font-headline-sm">Your cart is empty</p>
+<p class="text-body-sm mt-xs">Start adding some beautiful local crafts!</p>
+</div>
+<!-- Cart items will be injected here -->
+</div>
+<div class="p-lg bg-surface border-t border-outline-variant">
+<div class="flex justify-between mb-sm">
+<span class="text-on-surface-variant">Subtotal</span>
+<span class="font-bold text-on-surface" id="cart-subtotal">$0.00</span>
+</div>
+<div class="flex justify-between mb-lg">
+<span class="text-on-surface-variant">Shipping</span>
+<span class="text-on-surface-variant font-label-md">Calculated at checkout</span>
+</div>
+<button class="w-full bg-[#10B981] text-white py-4 rounded-xl font-headline-sm shadow-lg hover:bg-[#059669] transition-all transform active:scale-[0.98] flex items-center justify-center gap-2">
+                Checkout Now
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-center text-[11px] text-on-surface-variant mt-md flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified_user</span> Secure checkout powered by UMKM Shop Pay
+            </p>
+</div>
+</div>
+<!-- Backdrop for Cart -->
+<div class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[55] hidden transition-opacity duration-300" id="cart-backdrop" onclick="toggleCart()"></div>
+<!-- Success Toast Alert -->
+<div class="fixed bottom-margin-desktop left-1/2 -translate-x-1/2 bg-on-primary-fixed text-white px-xl py-md rounded-full shadow-2xl z-[70] transform translate-y-24 opacity-0 transition-all duration-500 flex items-center gap-3" id="success-alert">
+<span class="material-symbols-outlined text-tertiary-fixed">check_circle</span>
+<span class="font-label-md" id="alert-text">Product added to cart!</span>
+</div>
+<!-- Footer -->
+<footer class="w-full py-xl px-margin-desktop flex flex-col md:flex-row justify-between items-start max-w-container-max mx-auto bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant mt-auto">
+<div class="mb-lg md:mb-0">
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-container">UMKM Shop</span>
+<p class="text-body-sm text-on-surface-variant max-w-xs mt-2">© 2024 UMKM Shop. Empowering Local Craftsmanship with modern e-commerce standards.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-xl">
+<div class="flex flex-col gap-sm">
+<h4 class="font-label-md text-label-md text-on-surface">Company</h4>
+<a class="text-body-sm text-on-surface-variant hover:underline decoration-primary transition-opacity opacity-80 hover:opacity-100" href="#">About Us</a>
+<a class="text-body-sm text-on-surface-variant hover:underline decoration-primary transition-opacity opacity-80 hover:opacity-100" href="#">Seller Center</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-label-md text-label-md text-on-surface">Support</h4>
+<a class="text-body-sm text-on-surface-variant hover:underline decoration-primary transition-opacity opacity-80 hover:opacity-100" href="#">Contact Support</a>
+<a class="text-body-sm text-on-surface-variant hover:underline decoration-primary transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-sm hidden md:flex">
+<h4 class="font-label-md text-label-md text-on-surface">Social</h4>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform">public</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform">share</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        let cart = [];
+        const cartPanel = document.getElementById('cart-panel');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartBadge = document.getElementById('cart-badge');
+        const cartSubtotal = document.getElementById('cart-subtotal');
+        const emptyCartMsg = document.getElementById('empty-cart-msg');
+        const successAlert = document.getElementById('success-alert');
+
+        function toggleCart() {
+            cartPanel.classList.toggle('cart-panel-open');
+            cartBackdrop.classList.toggle('hidden');
+        }
+
+        function updateCartUI() {
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsContainer.appendChild(emptyCartMsg);
+                cartBadge.classList.add('hidden');
+                cartSubtotal.textContent = '$0.00';
+                return;
+            }
+
+            emptyCartMsg.remove();
+            cartBadge.classList.remove('hidden');
+            cartBadge.textContent = cart.reduce((acc, item) => acc + item.quantity, 0);
+
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                const itemEl = document.createElement('div');
+                itemEl.className = 'flex gap-md items-center animate-fadeIn';
+                itemEl.innerHTML = `
+                    <div class="w-16 h-16 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+                         <div class="w-full h-full bg-cover bg-center" style="background-image: url('placeholder')"></div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-label-md text-on-surface line-clamp-1">${item.name}</h4>
+                        <p class="text-primary font-bold text-body-sm">$${item.price.toFixed(2)}</p>
+                        <div class="flex items-center gap-md mt-1">
+                            <div class="flex items-center bg-surface-container rounded-lg px-2 py-0.5">
+                                <button onclick="changeQty(${index}, -1)" class="text-on-surface-variant hover:text-primary">-</button>
+                                <span class="mx-3 text-body-sm font-bold">${item.quantity}</span>
+                                <button onclick="changeQty(${index}, 1)" class="text-on-surface-variant hover:text-primary">+</button>
+                            </div>
+                            <button onclick="removeItem(${index})" class="text-error text-body-sm hover:underline">Remove</button>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-on-surface">$${(item.price * item.quantity).toFixed(2)}</p>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemEl);
+            });
+
+            cartSubtotal.textContent = `$${total.toFixed(2)}`;
+        }
+
+        function addToCart(name, price, img) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1, img });
+            }
+            updateCartUI();
+            showSuccessAlert(`${name} added to cart!`);
+        }
+
+        function changeQty(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function showSuccessAlert(text) {
+            document.getElementById('alert-text').textContent = text;
+            successAlert.classList.add('alert-active');
+            setTimeout(() => {
+                successAlert.classList.remove('alert-active');
+            }, 3000);
+        }
+
+        // Add some entrance animations for products
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('#product-grid > div');
+            cards.forEach((card, i) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease-out';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, i * 100);
+            });
+        });
+    </script>
+</body></html>
